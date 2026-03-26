@@ -24,8 +24,12 @@ public class OrderService {
     //   - Reduce the product's available quantity
     //   - Save and return the order
 
-    // TODO: Challenge 3 - Add discount coupon support
-    //   - SAVE10 should apply a 10% discount
-    //   - SAVE20 should apply a 20% discount
+    // TODO: Challenge 3 (Hard) - Refactor to support a shopping cart with multiple items and coupons
+    //   - Create an OrderItem entity (id, productId, quantity, unitPrice) with @ManyToOne to Order
+    //   - Refactor this method to accept a list of items instead of a single productId/quantity
+    //   - Validate stock for EVERY item in the cart
+    //   - Reduce available quantity for all items transactionally
+    //   - Calculate cart total across all items
+    //   - Apply discount coupons to the total: SAVE10 → 10% off, SAVE20 → 20% off
     //   - Invalid coupon codes should throw an exception
 }

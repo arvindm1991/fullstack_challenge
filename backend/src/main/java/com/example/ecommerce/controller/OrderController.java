@@ -20,5 +20,8 @@ public class OrderController {
     //   - Return the created Order
     //   - Handle errors (product not found, insufficient stock) with appropriate HTTP status codes
 
-    // TODO: Challenge 3 - Make sure the endpoint handles the discountCode from OrderRequest
+    // TODO: Challenge 3 (Hard) - Refactor to accept a cart with multiple items and a discount code
+    //   - Update OrderRequest to hold a list of items instead of a single productId/quantity
+    //   - Apply discount coupon codes (SAVE10, SAVE20) to the cart total
+    //   - Return the order with its line items
 }

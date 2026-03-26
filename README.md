@@ -77,16 +77,28 @@ The list should be **sortable** by name and price.
 
 ---
 
-### Challenge 3: Discount Coupons
+### Challenge 3: Shopping Cart with Coupons ⭐ (Hard)
 
-**Backend:** Add discount coupon support to the order endpoint:
-- `SAVE10` → 10% discount on the total price
-- `SAVE20` → 20% discount on the total price
-- Invalid codes should return an error
+Refactor the single-item order flow into a full **shopping cart** that supports multiple products and discount coupons.
 
-**Frontend:** Add a coupon code input field to the order form that sends the code with the order request.
+**Backend:**
+- Create a new `OrderItem` entity with a `@ManyToOne` relationship to `Order` (fields: `id`, `productId`, `quantity`, `unitPrice`)
+- Refactor `Order` to hold a list of `OrderItem`s instead of a single `productId`/`quantity`
+- Update the `POST /api/orders` endpoint to accept a cart (list of items + optional discount code)
+- Validate stock for **every** item in the cart and reduce quantities transactionally
+- Apply coupon codes to the **total cart price**:
+  - `SAVE10` → 10% off
+  - `SAVE20` → 20% off
+  - Invalid codes should return an error
 
-> 💡 Look at `OrderController.java` / `OrderService.java` and `OrderForm.jsx`.
+**Frontend:**
+- Add an "Add to Cart" button to each product (instead of click-to-select)
+- Build a cart summary component showing all items, quantities, and subtotals
+- Allow changing quantity or removing items from the cart
+- Add a discount code input field
+- Submit the entire cart as one order
+
+> 💡 You'll need to create `OrderItem.java`, an `OrderItemRepository`, refactor `Order.java`, update `OrderRequest.java`, and build a `Cart.jsx` component. The existing `OrderForm.jsx` has some scaffolding you can build on.
 
 ---
 
@@ -110,12 +122,23 @@ The list should be **sortable** by name and price.
 }
 ```
 
-### Order Request Schema
+### Order Request Schema (Challenge 2 — single item)
 
 ```json
 {
   "productId": 1,
-  "quantity": 2,
+  "quantity": 2
+}
+```
+
+### Order Request Schema (Challenge 3 — cart with coupon)
+
+```json
+{
+  "items": [
+    { "productId": 1, "quantity": 2 },
+    { "productId": 3, "quantity": 1 }
+  ],
   "discountCode": "SAVE10"
 }
 ```
@@ -125,11 +148,13 @@ The list should be **sortable** by name and price.
 ```json
 {
   "id": 1,
-  "productId": 1,
-  "quantity": 2,
-  "totalPrice": 143.98,
+  "totalPrice": 243.97,
   "discountCode": "SAVE10",
   "status": "CONFIRMED",
-  "createdAt": "2024-01-15T10:30:00"
+  "createdAt": "2024-01-15T10:30:00",
+  "items": [
+    { "id": 1, "productId": 1, "quantity": 2, "unitPrice": 79.99 },
+    { "id": 2, "productId": 3, "quantity": 1, "unitPrice": 129.99 }
+  ]
 }
 ```

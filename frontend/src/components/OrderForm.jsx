@@ -3,13 +3,12 @@ import { useState } from 'react'
 
 function OrderForm({ selectedProduct, onOrderSuccess }) {
   const [quantity, setQuantity] = useState(1)
-  const [discountCode, setDiscountCode] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
 
   // TODO: Challenge 2 - Implement order submission
   //   1. Use the api client (import it above) to call POST /orders
-  //   2. Send { productId, quantity, discountCode } as the request body
+  //   2. Send { productId, quantity } as the request body
   //   3. On success, call onOrderSuccess with the response data
   //   4. Handle errors and display them
   const handleSubmit = async (e) => {
@@ -57,20 +56,6 @@ function OrderForm({ selectedProduct, onOrderSuccess }) {
         />
       </div>
 
-      {/* TODO: Challenge 3 - Add a discount code input field */}
-      {/* 
-      <div className="form-group">
-        <label htmlFor="discountCode">Discount Code:</label>
-        <input
-          id="discountCode"
-          type="text"
-          placeholder="Enter coupon code"
-          value={discountCode}
-          onChange={(e) => setDiscountCode(e.target.value.toUpperCase())}
-        />
-      </div>
-      */}
-
       {error && <div className="form-error">{error}</div>}
 
       <button
@@ -80,6 +65,23 @@ function OrderForm({ selectedProduct, onOrderSuccess }) {
       >
         {loading ? 'Placing Order...' : 'Place Order'}
       </button>
+
+      {/* ──────────────────────────────────────────────────────────────── */}
+      {/* TODO: Challenge 3 (Hard) - Refactor this into a Shopping Cart  */}
+      {/* ──────────────────────────────────────────────────────────────── */}
+      {/*                                                                 */}
+      {/* Replace the single-item "click to select" flow above with:     */}
+      {/*  1. An "Add to Cart" button on each product in ProductList     */}
+      {/*  2. A cart state (array of { product, quantity }) lifted to     */}
+      {/*     App.jsx or managed here                                    */}
+      {/*  3. A cart summary showing all items, quantities, subtotals    */}
+      {/*  4. Ability to change quantity or remove items from cart        */}
+      {/*  5. A discount code input field (SAVE10 / SAVE20)              */}
+      {/*  6. Submit the entire cart as one order:                        */}
+      {/*     POST /orders { items: [...], discountCode: "SAVE10" }      */}
+      {/*                                                                 */}
+      {/* Hint: You'll likely want to create a new Cart.jsx component    */}
+      {/* ──────────────────────────────────────────────────────────────── */}
     </form>
   )
 }
